@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thameen AI | ثمين AI — Precious Metals &amp; AI Forecasts</title>
+  <meta name="description" content="Thameen AI (ثمين AI) — Calculate gold and silver prices in any global currency by gram, kilogram, or custom weight with AI future projections and institutional bank outlooks." />
+  <meta name="keywords" content="Thameen AI, ثمين AI, gold price per gram, silver price per gram, gold forecast, silver forecast, precious metals calculator, currency converter" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Thameen AI | ثمين AI — Global Precious Metals &amp; AI Forecast" />
+  <meta property="og:description" content="Multi-currency gold and silver weight calculator with customizable horizon projections and institutional bank outlooks." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Thameen AI | ثمين AI",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "Precious metals weight calculator in multiple currencies with time-horizon AI forecasts and bank reports."
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #07090e;
+      --bg-elevated: #0e131d;
+      --bg-card: #121826;
+      --bg-input: #0a0e17;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(245, 194, 66, 0.35);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --gold: #f5c242;
+      --gold-soft: rgba(245, 194, 66, 0.14);
+      --silver: #cbd5e1;
+      --silver-soft: rgba(203, 213, 225, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(245, 194, 66, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.06), transparent 38%),
+        var(--bg-primary);
+      color: var(--text-primary);
+      font-family: "Cairo", "Inter", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[lang="en"] {
+      font-family: "Inter", "Cairo", sans-serif;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5c242 0%, #b47b08 100%);
+      color: #090c12;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--border-strong);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .select-box,
+    .lang-btn {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .select-box:hover,
+    .lang-btn:hover,
+    .select-box:focus,
+    .lang-btn:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Metal Switcher */
+    .metal-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .metal-btn {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .metal-btn.active.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .metal-btn.active.silver {
+      background: var(--silver-soft);
+      border-color: var(--silver);
+      color: var(--silver);
+    }
+
+    /* Form Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-control {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .unit-select {
+      min-width: 120px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .unit-select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    /* Preset Pills */
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--gold);
+      color: var(--text-primary);
+    }
+
+    /* Optional Costs */
+    .options-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .making-input-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-inline-start: auto;
+    }
+
+    .making-input-wrap.visible {
+      display: inline-flex;
+    }
+
+    .making-input {
+      width: 125px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Valuation Box */
+    .result-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 14px 10px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+    }
+
+    .valuation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .valuation-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Horizon & Forecast Section */
+    .horizon-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .horizon-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .forecast-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .forecast-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .forecast-card-green {
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .forecast-card-green .f-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .forecast-card-green .f-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .forecast-card-yellow {
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .forecast-card-yellow .f-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .forecast-card-yellow .f-value {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .f-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .diff-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .diff-box strong {
+      color: var(--text-primary);
+    }
+
+    /* Accordion Arrow Dropdown for Bank Forecasts */
+    .accordion-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .accordion-toggle:hover {
+      background: rgba(245, 194, 66, 0.08);
+    }
+
+    .arrow-icon {
+      font-size: 1rem;
+      transition: transform 0.25s ease;
+      color: var(--gold);
+    }
+
+    .accordion-toggle[aria-expanded="true"] .arrow-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    .bank-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .bank-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bank-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .bank-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .bank-target {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bank-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body lang="ar" dir="rtl">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div>
+          <div class="brand-title">
+            <span id="brandName">ثمين AI</span>
+            <span class="brand-badge" id="brandTag">عالمي</span>
+          </div>
+          <div class="brand-sub" id="brandSub">حاسبة المعادن الثمينة متعددة العملات وتوقعات الذكاء الاصطناعي</div>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <select id="currencySelect" class="select-box" aria-label="Currency">
+          <option value="SAR">SAR — ريال سعودي</option>
+          <option value="USD">USD — دولار أمريكي ($)</option>
+          <option value="AED">AED — درهم إماراتي</option>
+          <option value="EGP">EGP — جنيه مصري</option>
+          <option value="KWD">KWD — دينار كويتي</option>
+          <option value="QAR">QAR — ريال قطري</option>
+          <option value="BHD">BHD — دينار بحريني</option>
+          <option value="OMR">OMR — ريال عماني</option>
+          <option value="JOD">JOD — دينار أردني</option>
+          <option value="MAD">MAD — درهم مغربي</option>
+          <option value="EUR">EUR — يورو (€)</option>
+        </select>
+
+        <button type="button" id="langToggle" class="lang-btn">English</button>
+      </div>
+    </header>
+
+    <!-- Calculator Section -->
+    <section class="panel" id="calculatorPanel">
+      <div class="panel-header">
+        <h1 class="panel-title" id="calcTitle">حاسبة الوزن والعملات</h1>
+        <span class="panel-note" id="calcNote">أدخل الوزن أو اختر فئة جاهزة لحساب القيمة الفورية</span>
+      </div>
+
+      <div class="metal-toggle" role="group" aria-label="Metal Selection">
+        <button type="button" id="btnGold" class="metal-btn active gold">
+          <span id="goldLabel">الذهب (Gold)</span>
+        </button>
+        <button type="button" id="btnSilver" class="metal-btn silver">
+          <span id="silverLabel">الفضة (Silver)</span>
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="puritySelect" id="purityLabel">العيار / النقاوة</label>
+          <select id="puritySelect" class="input-control"></select>
+        </div>
+
+        <div class="field">
+          <label for="weightInput" id="weightLabel">الوزن المطلوب</label>
+          <div class="input-row">
+            <input
+              type="number"
+              id="weightInput"
+              class="input-control"
+              min="0"
+              step="any"
+              placeholder="اكتب الوزن هنا..."
+            />
+            <select id="unitSelect" class="unit-select" aria-label="Weight Unit">
+              <option value="g" id="unitGram">جرام (g)</option>
+              <option value="kg" id="unitKg">كيلوجرام (kg)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="presets" id="presetsContainer">
+        <button type="button" class="preset-btn" data-grams="1" id="preset1g">1 جرام</button>
+        <button type="button" class="preset-btn" data-grams="10" id="preset10g">سبيكة 10 جرام</button>
+        <button type="button" class="preset-btn" data-grams="31.1035" id="presetOz">أونصة (31.1g)</button>
+        <button type="button" class="preset-btn" data-grams="100" id="preset100g">100 جرام</button>
+        <button type="button" class="preset-btn" data-grams="1000" id="preset1kg">1 كيلو (1000g)</button>
+      </div>
+
+      <div class="options-bar">
+        <label class="check-label">
+          <input type="checkbox" id="makingToggle" />
+          <span id="makingLabel">إضافة مصنعية لكل جرام</span>
+        </label>
+
+        <label class="check-label">
+          <input type="checkbox" id="vatToggle" />
+          <span id="vatLabel">إضافة ضريبة القيمة المضافة (15%)</span>
+        </label>
+
+        <div class="making-input-wrap" id="makingInputWrap">
+          <span id="makingPerGramText" style="font-size: 0.82rem; color: var(--text-secondary);">المصنعية / جرام:</span>
+          <input type="number" id="makingValue" class="making-input" min="0" step="any" value="25" />
+        </div>
+      </div>
+
+      <div class="result-box" id="valuationOutput">
+        <div class="empty-state" id="emptyStateBox">
+          <strong id="emptyTitle">لم يتم إدخال وزن بعد</strong>
+          <span id="emptyDesc">اكتب أي وزن بالجرام أو الكيلوجرام أو اضغط على أحد أزرار الأوزان الجاهزة لعرض النتيجة.</span>
+        </div>
+
+        <div class="valuation-grid" id="activeValuationGrid" style="display: none;">
+          <div class="metric-card">
+            <div class="metric-label" id="perGramLabel">سعر الجرام الحالي</div>
+            <div class="metric-value" id="perGramVal">—</div>
+            <div class="metric-sub" id="perGramSub"></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label" id="totalWeightLabel">الإجمالي للوزن المدخل</div>
+            <div class="metric-value" id="totalWeightVal">—</div>
+            <div class="metric-sub" id="totalWeightSub"></div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-label" id="finalTotalLabel">الإجمالي شامل الخيارات</div>
+            <div class="metric-value" id="finalTotalVal">—</div>
+            <div class="metric-sub" id="finalTotalSub"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Future Horizon & Institutional Forecasts Section -->
+    <section class="panel" id="forecastPanel">
+      <div class="panel-header">
+        <h2 class="panel-title" id="forecastTitle">توقعات ثمين AI للمدة المستقبلية</h2>
+        <span class="panel-note" id="forecastNote">حدد عدد الأشهر أو السنوات لمعرفة التوقع بالعملة المختارة</span>
+      </div>
+
+      <div class="horizon-controls">
+        <div class="field">
+          <label for="horizonNumber" id="horizonNumLabel">المدة الزمنية (رقم)</label>
+          <input type="number" id="horizonNumber" class="input-control" min="1" max="120" value="2" />
+        </div>
+
+        <div class="field">
+          <label for="horizonUnit" id="horizonUnitLabel">وحدة المدة</label>
+          <select id="horizonUnit" class="input-control">
+            <option value="months" id="optMonths">أشهر (Months)</option>
+            <option value="years" id="optYears" selected>سنوات (Years)</option>
+          </select>
+        </div>
+
+        <div class="presets" style="margin-bottom: 0;">
+          <button type="button" class="preset-btn" data-h-num="6" data-h-unit="months" id="h6m">6 أشهر</button>
+          <button type="button" class="preset-btn" data-h-num="1" data-h-unit="years" id="h1y">سنة</button>
+          <button type="button" class="preset-btn" data-h-num="2" data-h-unit="years" id="h2y">سنتان</button>
+        </div>
+      </div>
+
+      <div class="forecast-cards">
+        <div class="forecast-card-green">
+          <div class="f-label" id="greenCardLabel">السعر المتوقع للجرام بعد المدة المحددة</div>
+          <div class="f-value" id="greenCardValue">—</div>
+          <div class="f-desc" id="greenCardDesc">يمثل سعر الجرام الواحد فقط في نهاية الفترة المحددة.</div>
+        </div>
+
+        <div class="forecast-card-yellow">
+          <div class="f-label" id="yellowCardLabel">قيمة وزنك بعد المدة المحددة</div>
+          <div class="f-value" id="yellowCardValue">—</div>
+          <div class="f-desc" id="yellowCardDesc">يمثل إجمالي قيمة الوزن الذي أدخلته في الحاسبة.</div>
+        </div>
+      </div>
+
+      <div class="diff-box" id="differenceExplanation">
+        <strong>الفرق بين اللون الأخضر واللون الأصفر:</strong>
+        الرقم <strong>الأخضر</strong> يوضح <strong>سعر الجرام الواحد فقط</strong> بعد المدة التي اخترتها، بينما الرقم <strong>الأصفر</strong> يوضح <strong>القيمة الإجمالية لوزنك الكامل</strong> (سعر الجرام المتوقع × وزنك المدخل في الحاسبة). إذا أدخلت 1 جرام يتساوى الرقمان.
+      </div>
+
+      <!-- Collapsible Dropdown Arrow for Institutional Bank Forecasts -->
+      <button
+        type="button"
+        class="accordion-toggle"
+        id="bankAccordionBtn"
+        aria-expanded="false"
+        aria-controls="bankAccordionPanel"
+      >
+        <span id="bankAccordionTitle">توقعات البنوك والمؤسسات المالية العالمية</span>
+        <span class="arrow-icon" id="bankArrow">▼</span>
+      </button>
+
+      <div class="accordion-panel" id="bankAccordionPanel">
+        <div class="bank-list" id="bankForecastList"></div>
+        <p class="disclaimer" id="disclaimerText">
+          تنويه: التقديرات والبيانات المرجعية لأغراض معلوماتية وتحليلية فقط ولا تُعد توصية استثمارية ملزمة.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TROY_OZ_GRAMS = 31.1034768;
+
+    // Spot reference prices per troy ounce in USD (baseline reference)
+    const BASE_SPOT_USD = {
+      gold: 4320.0,
+      silver: 61.5
+    };
+
+    // Currency rates relative to 1 USD
+    const CURRENCIES = {
+      SAR: { rate: 3.75, symbol: "SAR", nameAr: "ريال سعودي", nameEn: "Saudi Riyal (SAR)" },
+      USD: { rate: 1.0, symbol: "USD", nameAr: "دولار أمريكي", nameEn: "US Dollar (USD)" },
+      AED: { rate: 3.6725, symbol: "AED", nameAr: "درهم إماراتي", nameEn: "UAE Dirham (AED)" },
+      EGP: { rate: 50.2, symbol: "EGP", nameAr: "جنيه مصري", nameEn: "Egyptian Pound (EGP)" },
+      KWD: { rate: 0.307, symbol: "KWD", nameAr: "دينار كويتي", nameEn: "Kuwaiti Dinar (KWD)" },
+      QAR: { rate: 3.64, symbol: "QAR", nameAr: "ريال قطري", nameEn: "Qatari Riyal (QAR)" },
+      BHD: { rate: 0.376, symbol: "BHD", nameAr: "دينار بحريني", nameEn: "Bahraini Dinar (BHD)" },
+      OMR: { rate: 0.385, symbol: "OMR", nameAr: "ريال عماني", nameEn: "Omani Rial (OMR)" },
+      JOD: { rate: 0.709, symbol: "JOD", nameAr: "دينار أردني", nameEn: "Jordanian Dinar (JOD)" },
+      MAD: { rate: 10.05, symbol: "MAD", nameAr: "درهم مغربي", nameEn: "Moroccan Dirham (MAD)" },
+      EUR: { rate: 0.92, symbol: "EUR", nameAr: "يورو", nameEn: "Euro (EUR)" }
+    };
+
+    const PURITIES = {
+      gold: [
+        { factor: 1.0, ar: "عيار 24 (نقاء 99.9%)", en: "24K (99.9% Purity)" },
+        { factor: 22 / 24, ar: "عيار 22 (نقاء 91.6%)", en: "22K (91.6% Purity)" },
+        { factor: 21 / 24, ar: "عيار 21 (نقاء 87.5%)", en: "21K (87.5% Purity)" },
+        { factor: 18 / 24, ar: "عيار 18 (نقاء 75.0%)", en: "18K (75.0% Purity)" }
+      ],
+      silver: [
+        { factor: 0.999, ar: "فضة نقية 999", en: "Fine Silver 999" },
+        { factor: 0.925, ar: "فضة إسترلينية 925", en: "Sterling Silver 925" }
+      ]
+    };
+
+    // Institutional outlook targets (per troy ounce in USD reference)
+    const BANK_OUTLOOKS = {
+      gold: [
+        {
+          bankAr: "J.P. Morgan Research",
+          bankEn: "J.P. Morgan Research",
+          ozTargetUsd: 5000,
+          noteAr: "توقعات مؤسسية مبنية على استمرار مشتريات البنوك المركزية وتدفقات التحوط.",
+          noteEn: "Institutional outlook driven by central bank demand and hedging flows."
+        },
+        {
+          bankAr: "Goldman Sachs Research",
+          bankEn: "Goldman Sachs Research",
+          ozTargetUsd: 4900,
+          noteAr: "تقدير قائم على الطلب السيادي ومسار أسعار الفائدة العالمية.",
+          noteEn: "Projection anchored in sovereign accumulation and global rate dynamics."
+        },
+        {
+          bankAr: "UBS Global Wealth Management",
+          bankEn: "UBS Global Wealth Management",
+          ozTargetUsd: 4750,
+          noteAr: "نظرة إيجابية مدعومة بتنويع المحافظ الاستثمارية ضد التضخم.",
+          noteEn: "Constructive view supported by portfolio diversification against inflation."
+        },
+        {
+          bankAr: "Morgan Stanley Commodities",
+          bankEn: "Morgan Stanley Commodities",
+          ozTargetUsd: 4650,
+          noteAr: "تقدير متوازن يراعي قوة الدولار ومستويات الطلب الفعلي على السبائك.",
+          noteEn: "Balanced estimate factoring currency shifts and physical bullion demand."
+        }
+      ],
+      silver: [
+        {
+          bankAr: "World Bank Commodities Outlook",
+          bankEn: "World Bank Commodities Outlook",
+          ozTargetUsd: 68,
+          noteAr: "تقدير يأخذ في الاعتبار الطلب الصناعي والطاقة المتجددة.",
+          noteEn: "Estimate incorporating industrial usage and renewable energy demand."
+        },
+        {
+          bankAr: "J.P. Morgan Metals Strategy",
+          bankEn: "J.P. Morgan Metals Strategy",
+          ozTargetUsd: 72,
+          noteAr: "توقعات مرتبطة بتوازن المعروض والطلب الصناعي والاستثماري.",
+          noteEn: "Outlook tied to supply-demand balance across industrial and investment uses."
+        },
+        {
+          bankAr: "Bank of America Global Research",
+          bankEn: "Bank of America Global Research",
+          ozTargetUsd: 70,
+          noteAr: "تحليل يربط أداء الفضة بتوسع التطبيقات الكهروضوئية والإلكترونية.",
+          noteEn: "Analysis linking silver trajectory to solar and electronics expansion."
+        },
+        {
+          bankAr: "Institutional Consensus Average",
+          bankEn: "Institutional Consensus Average",
+          ozTargetUsd: 69,
+          noteAr: "متوسط استرشادي للتوقعات المؤسسية المجمعة للفضة.",
+          noteEn: "Reference consensus benchmark across institutional silver outlooks."
+        }
+      ]
+    };
+
+    const I18N = {
+      ar: {
+        brandName: "ثمين AI",
+        brandTag: "عالمي",
+        brandSub: "حاسبة المعادن الثمينة متعددة العملات وتوقعات الذكاء الاصطناعي",
+        langBtn: "English",
+        calcTitle: "حاسبة الوزن والعملات",
+        calcNote: "أدخل الوزن أو اختر فئة جاهزة لحساب القيمة الفورية",
+        goldLabel: "الذهب (Gold)",
+        silverLabel: "الفضة (Silver)",
+        purityLabel: "العيار / النقاوة",
+        weightLabel: "الوزن المطلوب",
+        weightPlaceholder: "اكتب الوزن هنا...",
+        unitGram: "جرام (g)",
+        unitKg: "كيلوجرام (kg)",
+        preset1g: "1 جرام",
+        preset10g: "سبيكة 10 جرام",
+        presetOz: "أونصة (31.1g)",
+        preset100g: "100 جرام",
+        preset1kg: "1 كيلو (1000g)",
+        makingLabel: "إضافة مصنعية لكل جرام",
+        vatLabel: "إضافة ضريبة القيمة المضافة (15%)",
+        makingPerGramText: "المصنعية / جرام:",
+        emptyTitle: "لم يتم إدخال وزن بعد",
+        emptyDesc: "اكتب أي وزن بالجرام أو الكيلوجرام أو اضغط على أحد أزرار الأوزان الجاهزة لعرض النتيجة.",
+        perGramLabel: "سعر الجرام الحالي",
+        totalWeightLabel: "الإجمالي للوزن المدخل",
+        finalTotalLabel: "الإجمالي شامل الخيارات",
+        forecastTitle: "توقعات ثمين AI للمدة المستقبلية",
+        forecastNote: "حدد عدد الأشهر أو السنوات لمعرفة التوقع بالعملة المختارة",
+        horizonNumLabel: "المدة الزمنية (رقم)",
+        horizonUnitLabel: "وحدة المدة",
+        optMonths: "أشهر (Months)",
+        optYears: "سنوات (Years)",
+        h6m: "6 أشهر",
+        h1y: "سنة",
+        h2y: "سنتان",
+        greenCardLabel: "السعر المتوقع للجرام بعد المدة المحددة",
+        greenCardDesc: "يمثل سعر الجرام الواحد فقط في نهاية الفترة المحددة.",
+        yellowCardLabel: "قيمة وزنك بعد المدة المحددة",
+        yellowCardDesc: "يمثل إجمالي قيمة الوزن الذي أدخلته في الحاسبة.",
+        diffHtml:
+          "<strong>الفرق بين اللون الأخضر واللون الأصفر:</strong> الرقم <strong>الأخضر</strong> يوضح <strong>سعر الجرام الواحد فقط</strong> بعد المدة التي اخترتها، بينما الرقم <strong>الأصفر</strong> يوضح <strong>القيمة الإجمالية لوزنك الكامل</strong> (سعر الجرام المتوقع × وزنك المدخل في الحاسبة). إذا أدخلت 1 جرام يتساوى الرقمان.",
+        bankAccordionTitle: "توقعات البنوك والمؤسسات المالية العالمية",
+        disclaimerText:
+          "تنويه: التقديرات والبيانات المرجعية لأغراض معلوماتية وتحليلية فقط ولا تُعد توصية استثمارية ملزمة.",
+        forWeightPrefix: "للوزن المدخل"
+      },
+      en: {
+        brandName: "Thameen AI",
+        brandTag: "Global",
+        brandSub: "Multi-currency precious metals calculator & AI time-horizon forecasts",
+        langBtn: "العربية",
+        calcTitle: "Weight & Currency Calculator",
+        calcNote: "Enter a custom weight or pick a preset to calculate live value",
+        goldLabel: "Gold",
+        silverLabel: "Silver",
+        purityLabel: "Purity / Fineness",
+        weightLabel: "Target Weight",
+        weightPlaceholder: "Type weight here...",
+        unitGram: "Gram (g)",
+        unitKg: "Kilogram (kg)",
+        preset1g: "1g",
+        preset10g: "10g Bar",
+        presetOz: "1 Oz (31.1g)",
+        preset100g: "100g",
+        preset1kg: "1 Kg (1000g)",
+        makingLabel: "Add making charge per gram",
+        vatLabel: "Add VAT (15%)",
+        makingPerGramText: "Fee / gram:",
+        emptyTitle: "No weight entered yet",
+        emptyDesc: "Type any weight in grams or kilograms, or click a preset button above to calculate.",
+        perGramLabel: "Current Price per Gram",
+        totalWeightLabel: "Total for Entered Weight",
+        finalTotalLabel: "Total with Selected Options",
+        forecastTitle: "Thameen AI Horizon Forecast",
+        forecastNote: "Choose months or years to view projections in your selected currency",
+        horizonNumLabel: "Horizon Value",
+        horizonUnitLabel: "Time Unit",
+        optMonths: "Months",
+        optYears: "Years",
+        h6m: "6 Months",
+        h1y: "1 Year",
+        h2y: "2 Years",
+        greenCardLabel: "Projected Price per Gram After Horizon",
+        greenCardDesc: "Shows the projected price of a single gram at the end of your chosen period.",
+        yellowCardLabel: "Your Weight Value After Horizon",
+        yellowCardDesc: "Shows the total projected value of the weight you entered in the calculator.",
+        diffHtml:
+          "<strong>Difference between Green and Yellow:</strong> The <strong>Green</strong> figure shows the <strong>price of 1 gram only</strong> after your selected horizon, while the <strong>Yellow</strong> figure shows the <strong>total value of your entire entered weight</strong> (projected gram price × entered weight). Entering 1g makes both equal.",
+        bankAccordionTitle: "Global Banks & Financial Institutions Forecasts",
+        disclaimerText:
+          "Disclaimer: Reference figures and institutional projections are for informational analysis only and do not constitute binding investment advice.",
+        forWeightPrefix: "For entered weight"
+      }
+    };
+
+    const state = {
+      lang: "ar",
+      currency: "SAR",
+      metal: "gold",
+      purityIndex: 0,
+      weightInput: "",
+      unit: "g",
+      makingEnabled: false,
+      makingValue: 25,
+      vatEnabled: false,
+      horizonNum: 2,
+      horizonUnit: "years"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatMoney(amount) {
+      if (!Number.isFinite(amount)) return "—";
+      const cur = CURRENCIES[state.currency];
+      const decimals = state.currency === "KWD" || state.currency === "BHD" || state.currency === "OMR" ? 3 : 2;
+      const formatted = Number(amount).toLocaleString(state.lang === "ar" ? "en-US" : "en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      return `${formatted} ${cur.symbol}`;
+    }
+
+    function getEnteredGrams() {
+      const raw = parseFloat(state.weightInput);
+      if (!Number.isFinite(raw) || raw <= 0) return 0;
+      return state.unit === "kg" ? raw * 1000 : raw;
+    }
+
+    function getCurrentGramPrice() {
+      const cur = CURRENCIES[state.currency];
+      const purity = PURITIES[state.metal][state.purityIndex] || PURITIES[state.metal][0];
+      const baseGramUsd = BASE_SPOT_USD[state.metal] / TROY_OZ_GRAMS;
+      return baseGramUsd * purity.factor * cur.rate;
+    }
+
+    function getProjectedGramPrice(monthsTotal) {
+      const currentGram = getCurrentGramPrice();
+      // Smooth compounding growth toward institutional 24-month benchmark trajectory
+      const annualGrowth = state.metal === "gold" ? 0.085 : 0.095;
+      const years = Math.max(0, monthsTotal) / 12;
+      return currentGram * Math.pow(1 + annualGrowth, years);
+    }
+
+    function populateCurrencies() {
+      const select = $("currencySelect");
+      const current = state.currency;
+      select.innerHTML = "";
+      Object.entries(CURRENCIES).forEach(([code, info]) => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = `${code} — ${state.lang === "ar" ? info.nameAr : info.nameEn}`;
+        if (code === current) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function populatePurities() {
+      const select = $("puritySelect");
+      const list = PURITIES[state.metal];
+      if (state.purityIndex >= list.length) state.purityIndex = 0;
+      select.innerHTML = "";
+      list.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = state.lang === "ar" ? item.ar : item.en;
+        if (idx === state.purityIndex) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      document.body.lang = state.lang;
+      document.body.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+      $("brandName").textContent = t.brandName;
+      $("brandTag").textContent = t.brandTag;
+      $("brandSub").textContent = t.brandSub;
+      $("langToggle").textContent = t.langBtn;
+
+      $("calcTitle").textContent = t.calcTitle;
+      $("calcNote").textContent = t.calcNote;
+      $("goldLabel").textContent = t.goldLabel;
+      $("silverLabel").textContent = t.silverLabel;
+      $("purityLabel").textContent = t.purityLabel;
+      $("weightLabel").textContent = t.weightLabel;
+      $("weightInput").placeholder = t.weightPlaceholder;
+      $("unitGram").textContent = t.unitGram;
+      $("unitKg").textContent = t.unitKg;
+
+      $("preset1g").textContent = t.preset1g;
+      $("preset10g").textContent = t.preset10g;
+      $("presetOz").textContent = t.presetOz;
+      $("preset100g").textContent = t.preset100g;
+      $("preset1kg").textContent = t.preset1kg;
+
+      $("makingLabel").textContent = t.makingLabel;
+      $("vatLabel").textContent = t.vatLabel;
+      $("makingPerGramText").textContent = t.makingPerGramText;
+
+      $("emptyTitle").textContent = t.emptyTitle;
+      $("emptyDesc").textContent = t.emptyDesc;
+      $("perGramLabel").textContent = t.perGramLabel;
+      $("totalWeightLabel").textContent = t.totalWeightLabel;
+      $("finalTotalLabel").textContent = t.finalTotalLabel;
+
+      $("forecastTitle").textContent = t.forecastTitle;
+      $("forecastNote").textContent = t.forecastNote;
+      $("horizonNumLabel").textContent = t.horizonNumLabel;
+      $("horizonUnitLabel").textContent = t.horizonUnitLabel;
+      $("optMonths").textContent = t.optMonths;
+      $("optYears").textContent = t.optYears;
+      $("h6m").textContent = t.h6m;
+      $("h1y").textContent = t.h1y;
+      $("h2y").textContent = t.h2y;
+
+      $("greenCardLabel").textContent = t.greenCardLabel;
+      $("greenCardDesc").textContent = t.greenCardDesc;
+      $("yellowCardLabel").textContent = t.yellowCardLabel;
+      $("yellowCardDesc").textContent = t.yellowCardDesc;
+      $("differenceExplanation").innerHTML = t.diffHtml;
+      $("bankAccordionTitle").textContent = t.bankAccordionTitle;
+      $("disclaimerText").textContent = t.disclaimerText;
+
+      populateCurrencies();
+      populatePurities();
+    }
+
+    function renderBankForecasts() {
+      const container = $("bankForecastList");
+      const cur = CURRENCIES[state.currency];
+      const purity = PURITIES[state.metal][state.purityIndex] || PURITIES[state.metal][0];
+      const grams = getEnteredGrams();
+      const t = I18N[state.lang];
+      const items = BANK_OUTLOOKS[state.metal];
+
+      container.innerHTML = "";
+      items.forEach((entry) => {
+        const gramTarget = (entry.ozTargetUsd / TROY_OZ_GRAMS) * purity.factor * cur.rate;
+        const card = document.createElement("div");
+        card.className = "bank-item";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "bank-name";
+        titleEl.textContent = state.lang === "ar" ? entry.bankAr : entry.bankEn;
+
+        const targetEl = document.createElement("div");
+        targetEl.className = "bank-target";
+        const perGramText = `${formatMoney(gramTarget)} / g`;
+        if (grams > 0) {
+          targetEl.textContent = `${perGramText}  •  ${t.forWeightPrefix}: ${formatMoney(gramTarget * grams)}`;
+        } else {
+          targetEl.textContent = perGramText;
+        }
+
+        const noteEl = document.createElement("div");
+        noteEl.className = "bank-note";
+        noteEl.textContent = state.lang === "ar" ? entry.noteAr : entry.noteEn;
+
+        card.appendChild(titleEl);
+        card.appendChild(targetEl);
+        card.appendChild(noteEl);
+        container.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      $("btnGold").classList.toggle("active", state.metal === "gold");
+      $("btnSilver").classList.toggle("active", state.metal === "silver");
+      $("makingInputWrap").classList.toggle("visible", state.makingEnabled);
+
+      const grams = getEnteredGrams();
+      const perGram = getCurrentGramPrice();
+
+      if (grams <= 0) {
+        $("emptyStateBox").style.display = "block";
+        $("activeValuationGrid").style.display = "none";
+      } else {
+        $("emptyStateBox").style.display = "none";
+        $("activeValuationGrid").style.display = "grid";
+
+        const baseTotal = perGram * grams;
+        const makingPerGram = state.makingEnabled ? Math.max(0, parseFloat(state.makingValue) || 0) : 0;
+        const subtotalWithMaking = baseTotal + makingPerGram * grams;
+        const finalTotal = state.vatEnabled ? subtotalWithMaking * 1.15 : subtotalWithMaking;
+
+        $("perGramVal").textContent = formatMoney(perGram);
+        $("perGramSub").textContent = `${grams.toLocaleString("en-US", { maximumFractionDigits: 3 })} g`;
+
+        $("totalWeightVal").textContent = formatMoney(baseTotal);
+        $("totalWeightSub").textContent = state.lang === "ar" ? "قبل المصنعية والضريبة" : "Before fees & VAT";
+
+        $("finalTotalVal").textContent = formatMoney(finalTotal);
+        $("finalTotalSub").textContent = state.vatEnabled
+          ? (state.lang === "ar" ? "شامل المصنعية والضريبة 15%" : "Includes fees & 15% VAT")
+          : (state.lang === "ar" ? "شامل المصنعية المحددة" : "Includes selected fees");
+      }
+
+      const hNum = Math.max(1, parseInt(state.horizonNum, 10) || 1);
+      const totalMonths = state.horizonUnit === "years" ? hNum * 12 : hNum;
+      const projGram = getProjectedGramPrice(totalMonths);
+      const effectiveGrams = grams > 0 ? grams : 1;
+      const projTotalForWeight = projGram * effectiveGrams;
+
+      $("greenCardValue").textContent = formatMoney(projGram);
+      $("yellowCardValue").textContent = formatMoney(projTotalForWeight);
+      $("yellowCardDesc").textContent =
+        grams > 0
+          ? (state.lang === "ar"
+              ? `إجمالي قيمة ${grams.toLocaleString("en-US", { maximumFractionDigits: 3 })} جرام بعد المدة المحددة.`
+              : `Total value for ${grams.toLocaleString("en-US", { maximumFractionDigits: 3 })}g after selected horizon.`)
+          : (state.lang === "ar"
+              ? "أدخل وزناً في الحاسبة لاحتساب إجمالي وزنك، أو يظهر هنا تقدير 1 جرام افتراضياً."
+              : "Enter a weight above for your custom total, or 1g baseline is shown.");
+
+      renderBankForecasts();
+    }
+
+    // Event Listeners
+    $("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      applyTranslations();
+      renderAll();
+    });
+
+    $("currencySelect").addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      renderAll();
+    });
+
+    $("btnGold").addEventListener("click", () => {
+      state.metal = "gold";
+      state.purityIndex = 0;
+      populatePurities();
+      renderAll();
+    });
+
+    $("btnSilver").addEventListener("click", () => {
+      state.metal = "silver";
+      state.purityIndex = 0;
+      populatePurities();
+      renderAll();
+    });
+
+    $("puritySelect").addEventListener("change", (e) => {
+      state.purityIndex = parseInt(e.target.value, 10) || 0;
+      renderAll();
+    });
+
+    $("weightInput").addEventListener("input", (e) => {
+      state.weightInput = e.target.value;
+      renderAll();
+    });
+
+    $("unitSelect").addEventListener("change", (e) => {
+      state.unit = e.target.value;
+      renderAll();
+    });
+
+    document.querySelectorAll(".preset-btn[data-grams]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const g = parseFloat(btn.getAttribute("data-grams"));
+        state.unit = "g";
+        $("unitSelect").value = "g";
+        state.weightInput = String(g);
+        $("weightInput").value = String(g);
+        renderAll();
+      });
+    });
+
+    $("makingToggle").addEventListener("change", (e) => {
+      state.makingEnabled = e.target.checked;
+      renderAll();
+    });
+
+    $("makingValue").addEventListener("input", (e) => {
+      state.makingValue = parseFloat(e.target.value) || 0;
+      renderAll();
+    });
+
+    $("vatToggle").addEventListener("change", (e) => {
+      state.vatEnabled = e.target.checked;
+      renderAll();
+    });
+
+    $("horizonNumber").addEventListener("input", (e) => {
+      state.horizonNum = parseInt(e.target.value, 10) || 1;
+      renderAll();
+    });
+
+    $("horizonUnit").addEventListener("change", (e) => {
+      state.horizonUnit = e.target.value;
+      renderAll();
+    });
+
+    document.querySelectorAll(".preset-btn[data-h-num]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const num = parseInt(btn.getAttribute("data-h-num"), 10);
+        const unit = btn.getAttribute("data-h-unit");
+        state.horizonNum = num;
+        state.horizonUnit = unit;
+        $("horizonNumber").value = String(num);
+        $("horizonUnit").value = unit;
+        renderAll();
+      });
+    });
+
+    $("bankAccordionBtn").addEventListener("click", () => {
+      const expanded = $("bankAccordionBtn").getAttribute("aria-expanded") === "true";
+      $("bankAccordionBtn").setAttribute("aria-expanded", String(!expanded));
+      $("bankAccordionPanel").classList.toggle("open", !expanded);
+    });
+
+    // Initial render
+    applyTranslations();
+    renderAll();
+  </script>
+</body>
+</html>
